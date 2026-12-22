@@ -1,0 +1,325 @@
+/* public/css/style.css - Simple and clean styling for the EMS exam project */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4f6f9;
+  color: #222;
+  padding: 24px 16px;
+}
+
+.container {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.page-header h1 {
+  font-size: 22px;
+  color: darkblue;
+  margin-bottom: 6px;
+}
+
+.note {
+  font-size: 13px;
+  color: #555;
+}
+
+.required {
+  color: #c62828;
+  font-weight: bold;
+}
+
+/* Message Banner */
+.message {
+  padding: 10px 14px;
+  border-radius: 4px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.message.hidden {
+  display: none;
+}
+
+.message.success {
+  background-color: #e6f4ea;
+  color: #1e6b3a;
+  border: 1px solid #a8dab5;
+}
+
+.message.error {
+  background-color: #fdecea;
+  color: #a12020;
+  border: 1px solid #f5b7b1;
+}
+
+/* Form Card */
+.card {
+  background-color: darkwhite;
+  border: 1px solid #d5dbe3;
+  border-radius: 6px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+  gap: 12px;
+}
+
+.form-row > label {
+  width: 150px;
+  font-size: 14px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.form-row input[type="text"],
+.form-row input[type="email"],
+.form-row input[type="tel"],
+.form-row input[type="date"],
+.form-row input[type="number"],
+.form-row select {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid #b8c2cc;
+  border-radius: 4px;
+  font-size: 14px;
+  background-color: #fff;
+}
+
+.form-row input:focus,
+.form-row select:focus {
+  outline: none;
+  border-color: #1a3c6e;
+}
+
+.form-row input[readonly] {
+  background-color: #eef1f5;
+  color: #555;
+  cursor: not-allowed;
+}
+
+/* First Name & Last Name side by side */
+.form-row.two-col {
+  gap: 18px;
+}
+
+.field-group {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 10px;
+}
+
+.field-group label {
+  font-size: 14px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.field-group:first-child label {
+  width: 140px;
+  flex-shrink: 0;
+}
+
+/* Gender radio buttons */
+.radio-group {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: normal;
+  cursor: pointer;
+}
+
+/* Salary + RWF label */
+.salary-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 300px;
+  max-width: 100%;
+}
+
+.currency {
+  font-weight: bold;
+  font-size: 14px;
+  color: #333;
+}
+
+/* Buttons */
+.button-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.btn {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: #1a3c6e;
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #142f57;
+}
+
+.btn-warning {
+  background-color: #d97706;
+  color: #fff;
+}
+
+.btn-warning:hover:not(:disabled) {
+  background-color: #b45309;
+}
+
+.btn-secondary {
+  background-color: #6c757d;
+  color: #fff;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: #545b62;
+}
+
+.link-btn {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Search Bar */
+.search-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.search-bar input {
+  width: 320px;
+  max-width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #b8c2cc;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+/* Table */
+.table-wrapper {
+  padding: 0;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+thead {
+  background-color: darkblue;
+  color: #ffffff;
+}
+
+th, td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #e1e6ec;
+}
+
+tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.action-cell {
+  white-space: nowrap;
+}
+
+.action-link {
+  background: none;
+  border: none;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.edit-btn {
+  color: #1a3c6e;
+}
+
+.edit-btn:hover {
+  text-decoration: underline;
+}
+
+.delete-btn {
+  color: #c62828;
+}
+
+.delete-btn:hover {
+  text-decoration: underline;
+}
+
+.empty-message {
+  text-align: center;
+  color: #666;
+  padding: 18px;
+  font-style: italic;
+}
+
+/* Simple responsive adjustment for smaller screens */
+@media (max-width: 650px) {
+  .form-row,
+  .form-row.two-col,
+  .field-group {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .form-row > label,
+  .field-group:first-child label {
+    width: auto;
+  }
+
+  .salary-wrapper {
+    width: 100%;
+  }
+}

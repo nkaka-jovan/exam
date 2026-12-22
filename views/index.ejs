@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RP Musanze College - Employee Management System</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>RP MUSANZE COLLEGE<br>
+        EMPLOYEE REGISTRATION</h1>
+    </header>
+
+    <!-- Success / Error Message Box -->
+    <div id="messageBox" class="message <%= errorMessage ? 'error' : 'hidden' %>">
+      <%= errorMessage || '' %>
+    </div>
+
+    <!-- Employee Registration Form -->
+    <form id="employeeForm" class="card" novalidate>
+      <div class="form-row">
+        <label for="employeeCode">Employee Code <span class="required"></span></label>
+        <input type="text" id="employeeCode" name="employeeCode" placeholder="e.g. RP001" maxlength="20" required />
+      </div>
+
+      <div class="form-row two-col">
+        <div class="field-group">
+          <label for="firstName">First Name <span class="required"></span></label>
+          <input type="text" id="firstName" name="firstName" placeholder="e.g. John" maxlength="100" required />
+        </div>
+        <div class="field-group">
+          <label for="lastName">Last Name <span class="required"></span></label>
+          <input type="text" id="lastName" name="lastName" placeholder="e.g. Mugabo" maxlength="100" required />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label>Gender <span class="required"></span></label>
+        <div class="radio-group">
+          <label class="radio-label">
+            <input type="radio" name="gender" value="Male" required /> Male
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="gender" value="Female" required /> Female
+          </label>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label for="dateOfBirth">Date of Birth <span class="required"></span></label>
+        <input type="date" id="dateOfBirth" name="dateOfBirth" required />
+      </div>
+
+      <div class="form-row">
+        <label for="email">Email <span class="required"></span></label>
+        <input type="email" id="email" name="email" placeholder="e.g. johnmugabo@gmail.com" maxlength="150" required />
+      </div>
+
+      <div class="form-row">
+        <label for="phone">Phone <span class="required"></span></label>
+        <input type="tel" id="phone" name="phone" placeholder="e.g. 0788123456" maxlength="30" required />
+      </div>
+
+      <div class="form-row">
+        <label for="department">Department <span class="required"></span></label>
+        <select id="department" name="department" required>
+          <option value="">Select department</option>
+          <% departments.forEach(function(dept) { %>
+            <option value="<%= dept %>"><%= dept %></option>
+          <% }); %>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label for="position">Position <span class="required"></span></label>
+        <input type="text" id="position" name="position" placeholder="e.g. Lecturer" maxlength="100" required />
+      </div>
+
+      <div class="form-row">
+        <label for="salary">Salary <span class="required"></span></label>
+        <div class="salary-wrapper">
+          <input type="number" id="salary" name="salary" step="0.01" min="1" placeholder="e.g. 850000" required />
+          <span class="currency"></span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label for="hiredDate">Hired Date <span class="required"></span></label>
+        <input type="date" id="hiredDate" name="hiredDate" required />
+      </div>
+
+      <div class="form-row">
+        <label for="address">Address <span class="required"></span></label>
+        <input type="text" id="address" name="address" placeholder="e.g. Musanze, Rwanda" maxlength="255" required />
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="button-row">
+        <button type="submit" id="saveBtn" class="btn btn-primary">Save</button>
+        <button type="button" id="updateBtn" class="btn btn-warning" disabled>Update</button>
+        <button type="button" id="clearBtn" class="btn btn-secondary">Clear</button>
+      </div>
+    </form>
+
+    <!-- Search Bar -->
+    <form id="searchForm" method="GET" action="/" class="search-bar">
+      <label for="searchInput"><strong>Search:</strong></label>
+      <input
+        type="text"
+        id="searchInput"
+        name="search"
+        value="<%= search %>"
+        placeholder="Search by code, name or department..."
+      />
+      <button type="submit" class="btn btn-primary">Search</button>
+      <% if (search) { %>
+        <a href="/" class="btn btn-secondary link-btn">Show All</a>
+      <% } %>
+    </form>
+
+    <!-- Employees Table -->
+    <div class="table-wrapper card">
+      <table id="employeeTable">
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Full Name</th>
+            <th>Department</th>
+            <th>Position</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="employeeTableBody">
+          <% if (employees.length === 0) { %>
+            <tr>
+              <td colspan="5" class="empty-message">
+                <% if (search) { %>
+                  No employees found matching "<%= search %>".
+                <% } else { %>
+                  No employees registered yet.
+                <% } %>
+              </td>
+            </tr>
+          <% } else { %>
+            <% employees.forEach(function(emp) { %>
+              <tr>
+                <td><%= emp.employeeCode %></td>
+                <td><%= emp.firstName %> <%= emp.lastName %></td>
+                <td><%= emp.department %></td>
+                <td><%= emp.position %></td>
+                <td class="action-cell">
+                  <button type="button" class="action-link edit-btn" data-code="<%= emp.employeeCode %>">Edit</button>
+                  <span>/</span>
+                  <button type="button" class="action-link delete-btn" data-code="<%= emp.employeeCode %>">Delete</button>
+                </td>
+              </tr>
+            <% }); %>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
